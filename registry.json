@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-06",
+  "updatedAt": "2026-10-15",
   "widgets": [
     {
       "id": "github-profile",
@@ -167,6 +167,19 @@
         "fun"
       ],
       "path": "widgets/video-playlist.json"
+    },
+    {
+      "id": "dsa-tracker",
+      "name": "DSA Grind",
+      "description": "Daily count, streak, and spaced revision on your own notes. The finish date comes from your real pace, not your target.",
+      "version": "1.0.0",
+      "icon": "code",
+      "accent": "#F77F00",
+      "tags": [
+        "dev",
+        "accountability"
+      ],
+      "path": "widgets/dsa-tracker.json"
     }
   ]
 }

@@ -245,6 +245,7 @@
             "cameraCapability",
             "spotdlDownloader",
             "videoPlayer",
+            "dsaTracker",
             "divider",
             "spacer"
           ]
@@ -604,6 +605,9 @@
           "type": "string"
         },
         "videos": {},
+        "sheetSize": {},
+        "dailyTarget": {},
+        "minutesPerQuestion": {},
         "autoplay": {
           "type": "boolean"
         },

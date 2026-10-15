@@ -211,6 +211,7 @@ give:
 | `cameraCapability` | `size`, `color` |
 | `spotdlDownloader` | `size`, `color`, `baseUrl`, `query` |
 | `videoPlayer` | `size`, `color`, `videos`, `autoplay`, `muted`, `loop` |
+| `dsaTracker` | `size`, `color`, `sheetSize`, `dailyTarget`, `minutesPerQuestion` |
 
 `globe3d` markers are literal degrees:
 
@@ -285,6 +286,26 @@ offers Retry and Skip on a dead one rather than taking the widget down with it.
 Nothing is fetched until play is pressed. A dashboard that started pulling video
 the moment it opened would be both rude and expensive, so `autoplay` defaults to
 off and the card shows a poster and waits.
+
+`dsaTracker` is a daily driver for grinding a problem sheet. It is deliberately
+**not** a question list: which problems are on a sheet, and in what order, is
+somebody else's curation, and baking one in would make the widget work for
+exactly one sheet. It counts against whatever `sheetSize` you set, so A2Z
+(~455), an SDE sheet (~190) and NeetCode 150 all work the same way.
+
+What it stores is yours: a tap per question solved, and — when you had to look
+at the editorial — one line about what the trick was. Those lines come back at
+**3, 7 and 21 days**. "Got it" moves a card to the next interval, "still stuck"
+sends it back to the start. A card that survives all three rounds retires.
+
+The forecast is the point of the thing. It is computed from the last fortnight
+of actual days, including the days you did nothing, not from `dailyTarget` —
+a projection that assumes you hit your target every day is the one number
+guaranteed to be wrong. Until there is history it says "at your target" and is
+honest about which it is using.
+
+All state is local to the device, in shared preferences. Nothing is uploaded.
+Long-press **Solved** to undo a miscount.
 
 ---
 

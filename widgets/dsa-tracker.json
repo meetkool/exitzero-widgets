@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "dsa-tracker",
+  "name": "DSA Grind",
+  "description": "Daily count, streak, and spaced revision on your own notes. The finish date comes from your real pace, not your target.",
+  "author": "meetkool",
+  "version": "1.0.0",
+  "icon": "code",
+  "accent": "#F77F00",
+  "tags": ["dev", "accountability"],
+  "layout": {
+    "span": 2,
+    "minSpan": 2,
+    "maxSpan": 2,
+    "height": 340,
+    "minHeight": 330,
+    "maxHeight": 430
+  },
+  "config": [
+    {
+      "key": "sheetSize",
+      "label": "Questions in your sheet",
+      "type": "number",
+      "default": "455",
+      "hint": "A2Z ~455, SDE sheet ~190, NeetCode 150",
+      "required": true
+    },
+    {
+      "key": "dailyTarget",
+      "label": "New questions per day",
+      "type": "number",
+      "default": "3",
+      "hint": "Be honest. The streak is worth more than the number.",
+      "required": true
+    },
+    {
+      "key": "minutesPerQuestion",
+      "label": "Average minutes per question",
+      "type": "number",
+      "default": "50",
+      "hint": "Easy ~25, medium ~50, hard ~85",
+      "required": false
+    }
+  ],
+  "body": [
+    {
+      "type": "dsaTracker",
+      "size": 260,
+      "color": "orange",
+      "sheetSize": "{{config.sheetSize}}",
+      "dailyTarget": "{{config.dailyTarget}}",
+      "minutesPerQuestion": "{{config.minutesPerQuestion}}"
+    }
+  ]
+}
