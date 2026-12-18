@@ -4,10 +4,12 @@
   "name": "Crypto Price",
   "description": "Live USD price and 24h move from CoinGecko.",
   "author": "meetkool",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "icon": "trending_up",
   "accent": "#2E9E5B",
-  "tags": ["finance"],
+  "tags": [
+    "finance"
+  ],
   "layout": {
     "span": 1,
     "minSpan": 1,
@@ -38,8 +40,16 @@
       "justify": "between",
       "align": "start",
       "children": [
-        { "type": "label", "text": "{{config.coin}}" },
-        { "type": "iconBadge", "icon": "trending_up", "color": "green", "size": 28 }
+        {
+          "type": "label",
+          "text": "{{config.coin}}"
+        },
+        {
+          "type": "iconBadge",
+          "icon": "trending_up",
+          "color": "green",
+          "size": 28
+        }
       ]
     },
     {
@@ -56,5 +66,11 @@
       "suffix": "% 24h",
       "color": "green"
     }
-  ]
+  ],
+  "home": {
+    "title": "{{config.coin}}",
+    "value": "{{data.usd ?? 0}}",
+    "format": "compact",
+    "caption": "{{data.usd_24h_change ?? 0}}% in 24h"
+  }
 }

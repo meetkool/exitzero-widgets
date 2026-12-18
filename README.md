@@ -309,6 +309,48 @@ Long-press **Solved** to undo a miscount.
 
 ---
 
+## On the Android home screen
+
+A widget can also appear as a real Android home screen widget, by adding a
+top-level `home` block to its manifest:
+
+```json
+"home": {
+  "title": "GitHub",
+  "value": "{{data.followers ?? 0}}",
+  "format": "compact",
+  "caption": "@{{data.login ?? unknown}} · {{data.public_repos ?? 0}} repos",
+  "progress": ""
+}
+```
+
+Bindings work exactly as they do in `body`, and `format` takes the same
+vocabulary as a component's. `progress` is a 0..1 value and shows a bar; leave
+it empty and no bar is drawn.
+
+**Why a separate block rather than mirroring the card.** The launcher draws
+home screen widgets itself, in its own process, from RemoteViews — a fixed set
+of plain framework views. Flutter never runs out there. So a card cannot be
+mirrored; it has to say what its headline is. The upside is that the home
+screen keeps showing the last known numbers with the app asleep or killed,
+which is when someone is actually looking at it.
+
+**A widget with no `home` block is never offered**, and that is deliberate
+rather than an omission. These cannot work on a home screen at all, because
+there is no surface for them to draw on: `cameraFeed`, `dualCameraFeed`,
+`videoPlayer`, and the animated `avatar3d` and `globe3d`. Listing them only to
+draw an empty box would be worse than leaving them out.
+
+Local-state widgets — `dsaTracker`, `musicPlayer`, `water-intake` — have no
+`data` source for bindings to read, so they cannot produce a face this way
+yet. Their numbers live on the device rather than in a fetched document.
+
+Only one widget is on the home screen at a time: the placed widget shows
+whichever one is picked in the app's widget store (the small home icon beside
+**Remove**).
+
+---
+
 ## Colours
 
 Brand tokens: `orange` `burnt` `teal` `tealLight` `cream` `dark` `deep`

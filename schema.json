@@ -215,6 +215,36 @@
       "items": {
         "$ref": "#/definitions/component"
       }
+    },
+    "home": {
+      "type": "object",
+      "description": "What this widget shows on the Android home screen. Omit it and the widget is never offered there.",
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "progress": {
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "compact",
+            "percent",
+            "integer",
+            "oneDecimal"
+          ]
+        }
+      },
+      "additionalProperties": false
     }
   },
   "definitions": {
